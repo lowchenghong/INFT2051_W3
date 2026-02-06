@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:INFT2051_W3.Models"
+             x:Class="INFT2051_W3.Pages.NamePage"
+             Title="NamePage">
+    <VerticalStackLayout
+        Margin="20">
+        <Label
+            Text="Name:"
+            FontAttributes="Bold"/>
+        
+        <!--TIP: Entry is what MAUI.NET calls a textbox-->
+        <Entry
+            Text="{Binding Name}"
+            Placeholder="Name"
+            Margin="0, 20"/>
+
+        <Label
+            Text="Class:"
+            FontAttributes="Bold"/>
+        <Picker
+            SelectedItem="{Binding Class}"
+            ItemsSource="{x:Static models:ClassDetails.Classes}">
+        </Picker>
+
+        <Label
+Text="HP:"
+FontAttributes="Bold"/>
+        <Stepper
+            x:Name="HPStepper"
+            Value="{Binding HPCurrent}"
+            Minimum="0"
+            Maximum="{Binding HPTotal}"
+            ValueChanged="HPStepper_ValueChanged"/>
+        <Label>
+            <Label.Text>
+                <MultiBinding StringFormat="{}{0} / {1}">
+                    <Binding Path="HPCurrent" />
+                    <Binding Path="HPTotal" />
+                </MultiBinding>
+            </Label.Text>
+        </Label>
+        <ProgressBar
+            Progress="{Binding HPPercent}"
+            ProgressColor="Red"/>
+
+    </VerticalStackLayout>
+</ContentPage>
